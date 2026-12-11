@@ -1,11 +1,15 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
+import { Moon, Sun } from 'lucide-react'
 import { gsap, ScrollTrigger, useGSAP, prefersReduced } from '../lib/gsap'
 import { categories } from '../data/services'
 import Button from './Button'
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
+  const [theme, setTheme] = useState(() =>
+    typeof document !== 'undefined' && document.documentElement.dataset.theme === 'light' ? 'light' : 'dark',
+  )
   const { pathname } = useLocation()
   const nav = useRef(null)
   const menu = useRef(null)
@@ -67,6 +71,15 @@ export default function Navbar() {
   }, [open])
 
   const link = ({ isActive }) => (isActive ? 'active' : undefined)
+  const action = theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'
+  const toggleTheme = () => {
+    const next = theme === 'dark' ? 'light' : 'dark'
+    document.documentElement.dataset.theme = next
+    const themeColor = document.querySelector('meta[name="theme-color"]')
+    if (themeColor) themeColor.content = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()
+    try { localStorage.setItem('wpb-theme', next) } catch { /* The current page still updates. */ }
+    setTheme(next)
+  }
 
   return (
     <>
@@ -92,6 +105,9 @@ export default function Navbar() {
         </nav>
         <div className="nav-right">
           <Button to="/contact" className="nav-cta">Book a call</Button>
+          <button type="button" className="theme-toggle" aria-label="Dark mode" aria-pressed={theme === 'dark'} title={action} onClick={toggleTheme}>
+            {theme === 'dark' ? <Sun size={19} aria-hidden="true" /> : <Moon size={19} aria-hidden="true" />}
+          </button>
           <button className={`hamb ${open ? 'is-open' : ''}`} onClick={() => setOpen((o) => !o)} aria-controls="mobile-menu" aria-expanded={open} aria-label={open ? 'Close menu' : 'Open menu'}>
             <i /><i />
           </button>
