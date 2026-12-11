@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+
+# AI answer engines are welcome (AEO)
+User-agent: GPTBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://webpressbros.com/sitemap.xml
